@@ -1,69 +1,267 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="description" content="Affordable and professional web design">
-	  <meta name="keywords" content="web design, affordable web design, professional web design">
-  	<meta name="author" content="Brad Traversy">
-    <title>Acme Web Deisgn | Welcome</title>
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="icon" href="img/favicon.png">
-  </head>
-  <body>
-    <header>
-      <div class="container">
-        <div id="branding">
-          <h1><span class="highlight">Acme</span> Web Design</h1>
-        </div>
-        <nav>
-          <ul>
-            <li class="current"><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BARFLOW - Gestão do Bar</title><style>*{box-sizing:border-box}body{margin:0;background:#10251d;color:#fff;font-family:Arial,sans-serif}header{background:#183b2c;padding:18px;display:flex;justify-content:space-between;align-items:center}header h1{margin:0;color:#b5f45b;font-size:26px}main{max-width:850px;margin:auto;padding:15px}h2{font-size:21px}button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer}input,select{width:100%;padding:13px;border:1px solid #52705e;border-radius:9px;background:#10251d;color:white;margin:7px 0 12px;font-size:16px}label{display:block;color:#c8d8ce;margin-top:8px}.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.tile{min-height:95px;color:white;font-size:17px;text-align:left;padding:16px}.tile span{display:block;font-size:27px;margin-bottom:8px}.voice{background:#b5f45b;color:#173323;width:100%;font-size:20px;padding:20px;margin:12px 0}.blue{background:#2879bd}.purple{background:#7551ad}.orange{background:#c87827}.green{background:#26734e}.dark{background:#294438;color:white}.red{background:#a93c3c;color:white}.panel{background:#1b382b;border-radius:14px;padding:15px;margin:13px 0}.action{width:100%;margin:5px 0}.back{background:#294438;color:white;margin-bottom:12px}.hidden{display:none!important}.total{font-size:25px;color:#b5f45b;font-weight:bold}.muted{color:#b7c9bd;font-size:13px}.item{background:#254536;padding:12px;border-radius:10px;margin:8px 0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.small{padding:8px}hr{border-color:#42604d}@media(max-width:420px){.tile{font-size:15px}}</style></head><body><header> <div><h1>BARFLOW</h1><small>Gestão inteligente do seu bar</small></div> <div style="font-size:28px">🍻</div></header><main><section id="inicio"> <h2>Olá! O que vamos fazer?</h2> <button class="voice" onclick="falar()">🎤 FALAR PEDIDO</button> <div class="muted" id="vozStatus">Toque para falar um pedido.</div> <div class="menu">  <button class="tile blue" onclick="abrir('comandas')"><span>📋</span>Comandas</button>  <button class="tile purple" onclick="abrir('produtos')"><span>🍔</span>Produtos</button>  <button class="tile orange" onclick="abrir('clientes')"><span>👥</span>Clientes</button>  <button class="tile green" onclick="abrir('fiado')"><span>💳</span>Fiado</button>  <button class="tile blue" onclick="abrir('relatorios')"><span>📊</span>Relatórios</button>  <button class="tile purple" onclick="abrir('caixa')"><span>💰</span>Caixa</button> </div> <div class="panel">  <div class="muted">Vendas de hoje</div>  <div class="total" id="vendasHoje">R$ 0,00</div>  <div id="abertasHoje" class="muted"></div> </div></section><section id="comandas" class="hidden"> <button class="back" onclick="voltar()">← Voltar</button> <h2>📋 Comandas</h2> <div class="panel">  <label>Nome do cliente ou mesa</label>  <input id="nomeComanda" placeholder="Ex.: Mesa 1 ou João">  <button class="green action" onclick="novaComanda()">+ Abrir comanda</button> </div> <div id="listaComandas"></div></section><section id="produtos" class="hidden"> <button class="back" onclick="voltar()">← Voltar</button> <h2>🍔 Produtos</h2> <div class="panel">  <label>Nome do produto</label>  <input id="produtoNome" placeholder="Ex.: Cerveja">  <label>Preço (R$)</label>  <input id="produtoPreco" type="number" step="0.01" placeholder="0,00">  <label>Categoria</label>  <select id="produtoCategoria">   <option>Bebidas</option><option>Comidas</option>   <option>Porções</option><option>Outros</option>  </select>  <button class="green action" onclick="salvarProduto()">Salvar produto</button> </div> <div id="listaProdutos"></div></section><section id="clientes" class="hidden"> <button class="back" onclick="voltar()">← Voltar</button> <h2>👥 Clientes</h2> <div class="panel">  <label>Nome</label><input id="clienteNome" placeholder="Nome do cliente">  <label>Telefone</label><input id="clienteTelefone" placeholder="Telefone">  <button class="green action" onclick="salvarCliente()">Salvar cliente</button> </div> <div id="listaClientes"></div></section><section id="fiado" class="hidden"> <button class="back" onclick="voltar()">← Voltar</button> <h2>💳 Controle de fiado</h2> <div id="listaFiado"></div></section><section id="relatorios" class="hidden"> <button class="back" onclick="voltar()">← Voltar</button> <h2>📊 Relatórios</h2> <div class="panel" id="dadosRelatorio"></div></section><section id="caixa" class="hidden"> <button class="back" onclick="voltar()">← Voltar</button> <h2>💰 Fechamento de caixa</h2> <div class="panel" id="dadosCaixa"></div> <button class="green action" onclick="fecharCaixa()">Registrar fechamento</button></section><section id="detalhe" class="hidden"> <button class="back" onclick="voltar()">← Voltar</button> <h2 id="tituloDetalhe">Comanda</h2> <div class="panel">  <label>Produto</label>  <select id="escolherProduto"></select>  <label>Quantidade</label>  <input id="quantidadeProduto" type="number" min="1" value="1">  <button class="green action" onclick="adicionarItem()">Adicionar produto</button> </div> <div id="itensComanda"></div> <div class="panel">  <div>Total: <span class="total" id="totalComanda">R$ 0,00</span></div>  <label>Forma de pagamento</label>  <select id="pagamento">   <option>Pix</option><option>Dinheiro</option>   <option>Cartão</option><option>Fiado</option>  </select>  <button class="green action" onclick="finalizarComanda()">Finalizar comanda</button> </div></section></main></body></html>
 
-    <section id="showcase">
-      <div class="container">
-        <h1>Affordable Professional Web Design</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu luctus ipsum, rhoncus semper magna. Nulla nec magna sit amet sem interdum condimentum.</p>
-      </div>
-    </section>
+<script>
+let produtos=JSON.parse(localStorage.getItem("bf_produtos")||"[]");
+let clientes=JSON.parse(localStorage.getItem("bf_clientes")||"[]");
+let comandas=JSON.parse(localStorage.getItem("bf_comandas")||"[]");
+let vendas=JSON.parse(localStorage.getItem("bf_vendas")||"[]");
+let atual=null;
 
-    <section id="newsletter">
-      <div class="container">
-        <h1>Subscribe To Our Newsletter</h1>
-        <form>
-          <input type="email" placeholder="Enter Email..." required>
-          <button type="submit" class="button_1">Subscribe</button>
-        </form>
-      </div>
-    </section>
+function salvarDados(){
+ localStorage.setItem("bf_produtos",JSON.stringify(produtos));
+ localStorage.setItem("bf_clientes",JSON.stringify(clientes));
+ localStorage.setItem("bf_comandas",JSON.stringify(comandas));
+ localStorage.setItem("bf_vendas",JSON.stringify(vendas));
+ atualizarInicio();
+}
+function dinheiro(v){
+ return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function abrir(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ atualizar();
+}
+function voltar(){abrir("inicio")}
+function atualizar(){
+ listarProdutos();listarClientes();listarComandas();
+ listarFiado();listarRelatorios();listarCaixa();
+ atualizarInicio();
+}
+function atualizarInicio(){
+ let hoje=new Date().toLocaleDateString("pt-BR");
+ let lista=vendas.filter(v=>v.data===hoje);
+ document.getElementById("vendasHoje").textContent=dinheiro(lista.reduce((s,v)=>s+v.total,0));
+ document.getElementById("abertasHoje").textContent=
+ comandas.filter(c=>c.aberta).length+" comandas abertas";
+}
+function salvarProduto(){
+ let nome=document.getElementById("produtoNome").value.trim();
+ let preco=Number(document.getElementById("produtoPreco").value);
+ let categoria=document.getElementById("produtoCategoria").value;
+ if(!nome||preco<=0){alert("Informe o nome e um preço válido.");return}
+ produtos.push({id:Date.now(),nome,preco,categoria});
+ document.getElementById("produtoNome").value="";
+ document.getElementById("produtoPreco").value="";
+ salvarDados();listarProdutos();
+}
+function listarProdutos(){
+ let el=document.getElementById("listaProdutos");
+ if(!el)return;
+ el.innerHTML=produtos.map(p=>`
+ <div class="item">
+  <div class="row"><div><b>${esc(p.nome)}</b><div class="muted">${esc(p.categoria)}</div></div>
+  <b>${dinheiro(p.preco)}</b></div>
+  <button class="red small" onclick="removerProduto(${p.id})">Excluir</button>
+ </div>`).join("")||"<p>Nenhum produto cadastrado.</p>";
+}
+function removerProduto(id){
+ if(confirm("Excluir este produto?")){
+ produtos=produtos.filter(p=>p.id!==id);salvarDados();listarProdutos();
+ }
+}
+function salvarCliente(){
+ let nome=document.getElementById("clienteNome").value.trim();
+ let telefone=document.getElementById("clienteTelefone").value.trim();
+ if(!nome){alert("Digite o nome do cliente.");return}
+ clientes.push({id:Date.now(),nome,telefone});
+ document.getElementById("clienteNome").value="";
+ document.getElementById("clienteTelefone").value="";
+ salvarDados();listarClientes();
+}
+function listarClientes(){
+ let el=document.getElementById("listaClientes");
+ if(!el)return;
+ el.innerHTML=clientes.map(c=>`
+ <div class="item"><b>${esc(c.nome)}</b><div class="muted">${esc(c.telefone)}</div>
+ <button class="red small" onclick="removerCliente(${c.id})">Excluir</button></div>
+ `).join("")||"<p>Nenhum cliente cadastrado.</p>";
+}
+function removerCliente(id){
+ if(confirm("Excluir cliente?")){
+ clientes=clientes.filter(c=>c.id!==id);salvarDados();listarClientes();
+ }
+}
+function novaComanda(){
+ let nome=document.getElementById("nomeComanda").value.trim();
+ if(!nome){alert("Digite o nome ou número da mesa.");return}
+ let c={id:Date.now(),nome,itens:[],aberta:true};
+ comandas.push(c);
+ document.getElementById("nomeComanda").value="";
+ salvarDados();listarComandas();detalhe(c.id);
+}
+function listarComandas(){
+ let el=document.getElementById("listaComandas");
+ if(!el)return;
+ let abertas=comandas.filter(c=>c.aberta);
+ el.innerHTML=abertas.map(c=>`
+ <div class="item">
+  <div class="row"><b>${esc(c.nome)}</b><b>${dinheiro(soma(c))}</b></div>
+  <button class="blue small" onclick="detalhe(${c.id})">Abrir comanda</button>
+ </div>`).join("")||"<p>Não há comandas abertas.</p>";
+}
+function soma(c){return c.itens.reduce((s,i)=>s+i.preco*i.qtd,0)}
+function detalhe(id){
+ atual=id;
+ let c=comandas.find(x=>x.id===id);
+ if(!c)return;
+ abrir("detalhe");
+ document.getElementById("tituloDetalhe").textContent="Comanda: "+c.nome;
+ let sel=document.getElementById("escolherProduto");
+ sel.innerHTML=produtos.map(p=>`<option value="${p.id}">${esc(p.nome)} - ${dinheiro(p.preco)}</option>`).join("");
+ listarItens();
+}
+function adicionarItem(){
+ let c=comandas.find(x=>x.id===atual);
+ let p=produtos.find(x=>x.id===Number(document.getElementById("escolherProduto").value));
+ let qtd=Math.floor(Number(document.getElementById("quantidadeProduto").value));
+ if(!c||!p){alert("Cadastre e selecione um produto.");return}
+ if(qtd<1){alert("Informe uma quantidade válida.");return}
+ let existente=c.itens.find(i=>i.produtoId===p.id);
+ if(existente)existente.qtd+=qtd;
+ else c.itens.push({produtoId:p.id,nome:p.nome,preco:p.preco,qtd});
+ document.getElementById("quantidadeProduto").value=1;
+ salvarDados();listarItens();
+}
+function listarItens(){
+ let c=comandas.find(x=>x.id===atual);
+ if(!c)return;
+ document.getElementById("itensComanda").innerHTML=c.itens.map((i,n)=>`
+ <div class="item">
+  <div class="row"><div><b>${esc(i.nome)}</b><div class="muted">${i.qtd} x ${dinheiro(i.preco)}</div></div>
+  <b>${dinheiro(i.qtd*i.preco)}</b></div>
+  <button class="secondary small" onclick="mudarQtd(${n},-1)">−</button>
+  <button class="secondary small" onclick="mudarQtd(${n},1)">+</button>
+  <button class="red small" onclick="tirarItem(${n})">Remover</button>
+ </div>`).join("")||"<p>Comanda vazia.</p>";
+ document.getElementById("orderTotal")?.remove();
+ document.getElementById("totalComanda").textContent=dinheiro(soma(c));
+}
+function mudarQtd(n,delta){
+ let c=comandas.find(x=>x.id===atual);
+ if(!c)return;
+ c.itens[n].qtd+=delta;
+ if(c.itens[n].qtd<=0)c.itens.splice(n,1);
+ salvarDados();listarItens();
+}
+function tirarItem(n){
+ let c=comandas.find(x=>x.id===atual);
+ if(c){c.itens.splice(n,1);salvarDados();listarItens()}
+}
+</script>
 
-    <section id="boxes">
-      <div class="container">
-        <div class="box">
-          <img src="./img/logo_html.png">
-          <h3>HTML5 Markup</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus mi augue, viverra sit amet ultricies</p>
-        </div>
-        <div class="box">
-          <img src="./img/logo_css.png">
-          <h3>CSS3 Styling</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus mi augue, viverra sit amet ultricies</p>
-        </div>
-        <div class="box">
-          <img src="./img/logo_brush.png">
-          <h3>Graphic Design</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus mi augue, viverra sit amet ultricies</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>Acme Web Deisgn, Copyright &copy; 2019</p>
-    </footer>
-  </body>
+<script>
+function finalizarComanda(){
+ let c=comandas.find(x=>x.id===atual);
+ if(!c||!c.itens.length){alert("Adicione produtos primeiro.");return}
+ let forma=document.getElementById("pagamento").value;
+ let total=soma(c);
+ vendas.push({
+  id:Date.now(),nome:c.nome,total,forma,
+  data:new Date().toLocaleDateString("pt-BR")
+ });
+ c.aberta=false;
+ salvarDados();
+ alert("Venda registrada: "+dinheiro(total));
+ abrir("comandas");
+}
+function listarFiado(){
+ let el=document.getElementById("listaFiado");
+ if(!el)return;
+ let lista=vendas.filter(v=>v.forma==="Fiado");
+ el.innerHTML=lista.map(v=>`
+ <div class="item">
+ <b>${esc(v.nome)}</b>
+ <div class="total">${dinheiro(v.total)}</div>
+ <div class="muted">${v.data}</div>
+ </div>`).join("")||"<p>Nenhuma venda no fiado.</p>";
+}
+function listarRelatorios(){
+ let el=document.getElementById("dadosRelatorio");
+ if(!el)return;
+ let total=vendas.reduce((s,v)=>s+v.total,0);
+ let fiado=vendas.filter(v=>v.forma==="Fiado").reduce((s,v)=>s+v.total,0);
+ el.innerHTML=`
+ <p>Total de vendas: <b>${dinheiro(total)}</b></p>
+ <p>Quantidade de vendas: <b>${vendas.length}</b></p>
+ <p>Vendas no fiado: <b>${dinheiro(fiado)}</b></p>
+ <p>Vendas no Pix: <b>${dinheiro(totalForma("Pix"))}</b></p>
+ <p>Vendas em dinheiro: <b>${dinheiro(totalForma("Dinheiro"))}</b></p>
+ <p>Vendas no cartão: <b>${dinheiro(totalForma("Cartão"))}</b></p>
+ `;
+}
+function totalForma(forma){
+ return vendas.filter(v=>v.forma===forma).reduce((s,v)=>s+v.total,0);
+}
+function listarCaixa(){
+ let el=document.getElementById("dadosCaixa");
+ if(!el)return;
+ let hoje=new Date().toLocaleDateString("pt-BR");
+ let lista=vendas.filter(v=>v.data===hoje);
+ let total=lista.reduce((s,v)=>s+v.total,0);
+ el.innerHTML=`
+ <p>Data: ${hoje}</p>
+ <p>Vendas registradas: ${lista.length}</p>
+ <p class="total">${dinheiro(total)}</p>
+ <p>Pix: ${dinheiro(lista.filter(v=>v.forma==="Pix").reduce((s,v)=>s+v.total,0))}</p>
+ <p>Dinheiro: ${dinheiro(lista.filter(v=>v.forma==="Dinheiro").reduce((s,v)=>s+v.total,0))}</p>
+ <p>Cartão: ${dinheiro(lista.filter(v=>v.forma==="Cartão").reduce((s,v)=>s+v.total,0))}</p>
+ <p>Fiado: ${dinheiro(lista.filter(v=>v.forma==="Fiado").reduce((s,v)=>s+v.total,0))}</p>
+ `;
+}
+function fecharCaixa(){
+ listarCaixa();
+ alert("Resumo do caixa atualizado.");
+}
+function falar(){
+ let Reconhecimento=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Reconhecimento){
+  alert("O reconhecimento de voz não está disponível neste navegador. Tente pelo Google Chrome.");
+  return;
+ }
+ let rec=new Reconhecimento();
+ rec.lang="pt-BR";
+ rec.interimResults=false;
+ document.getElementById("vozStatus").textContent="🎤 Estou ouvindo...";
+ rec.onresult=function(e){
+  let frase=e.results[0][0].transcript;
+  document.getElementById("vozStatus").textContent="Você falou: "+frase;
+  interpretarVoz(frase);
+ };
+ rec.onerror=function(){
+  document.getElementById("vozStatus").textContent="Não consegui entender. Tente novamente.";
+ };
+ rec.onend=function(){};
+ rec.start();
+}
+function interpretarVoz(frase){
+ let texto=frase.toLowerCase();
+ let p=produtos.find(x=>texto.includes(x.nome.toLowerCase()));
+ if(!p){
+  alert("Não encontrei esse produto. Confira o cadastro de produtos.");
+  return;
+ }
+ let qtdTexto=texto.match(/\d+/);
+ let qtd=qtdTexto?Number(qtdTexto[0]):1;
+ let c=comandas.find(x=>x.aberta);
+ if(!c){
+  c={id:Date.now(),nome:"Pedido por voz",itens:[],aberta:true};
+  comandas.push(c);
+ }
+ let existente=c.itens.find(i=>i.produtoId===p.id);
+ if(existente)existente.qtd+=qtd;
+ else c.itens.push({produtoId:p.id,nome:p.nome,preco:p.preco,qtd});
+ salvarDados();
+ alert(qtd+" x "+p.nome+" adicionado à comanda "+c.nome);
+}
+function esc(s){
+ return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+atualizar();
+</script>
+</body>
 </html>
+
+
